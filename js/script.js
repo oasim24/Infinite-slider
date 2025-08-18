@@ -24,13 +24,13 @@ let isTransitioning = false;
 const dotsContainer = document.querySelector('.dots');
 let dots = [];
 
-// -------- Init Slides --------
+
 function initSlides() {
   goToSlide(currentSlide, false);
 }
 initSlides();
 
-// -------- Slide Functions --------
+
 function goToSlide(index, transition = true) {
   if (isTransitioning && transition) return;
   if (transition) isTransitioning = true;
@@ -43,7 +43,7 @@ function goToSlide(index, transition = true) {
   if (transition) {
     setTimeout(() => isTransitioning = false, 400);
   }
-  
+
   updateDots();
 }
 
@@ -57,7 +57,7 @@ function prevSlide() {
   goToSlide(currentSlide);
 }
 
-// -------- Infinite Loop Handling --------
+
 slider.addEventListener("transitionend", () => {
   if (slides[currentSlide].id === "first-clone") {
     currentSlide = 1;
@@ -69,7 +69,7 @@ slider.addEventListener("transitionend", () => {
   }
 });
 
-// -------- Controls --------
+
 document.getElementById('next').addEventListener('click', () => {
   nextSlide();
   resetAutoSlide();
@@ -79,7 +79,7 @@ document.getElementById('prev').addEventListener('click', () => {
   resetAutoSlide();
 });
 
-// -------- Auto Slide --------
+
 function startAutoSlide() {
   autoSlideInterval = setInterval(nextSlide, 3000);
 }
@@ -89,7 +89,7 @@ function resetAutoSlide() {
 }
 startAutoSlide();
 
-// -------- Drag / Touch Support --------
+
 slider.addEventListener('pointerdown', touchStart);
 slider.addEventListener('pointermove', touchMove);
 slider.addEventListener('pointerup', touchEnd);
@@ -126,7 +126,7 @@ function touchEnd(event) {
   resetAutoSlide();
 }
 
-// -------- Dots --------
+
 function createDots() {
   dotsContainer.innerHTML = '';
   dots = Array.from({ length: slides.length - 2 }, (_, i) => {
